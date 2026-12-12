@@ -8,7 +8,7 @@ gunicorn
 whitenoise
 numpy==2.4.6
 Pillow
-opencv-python-headless
+opencv-python-headless==4.10.0.84
 scikit-learn==1.9.1
 librosa==0.11.0
 soundfile==0.14.0
