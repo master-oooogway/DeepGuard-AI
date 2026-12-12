@@ -1,10 +1,10 @@
-{
+﻿{
   "manifest_version": 3,
   "name": "DeepGuard AI",
   "version": "1.0.0",
   "description": "Analyze potentially manipulated images using DeepGuard AI.",
   "permissions": ["contextMenus", "storage", "activeTab"],
-  "host_permissions": ["http://127.0.0.1:8000/*"],
+  "host_permissions": ["https://deepguard-ai-api-trhz.onrender.com/*"],
   "background": {
     "service_worker": "background.js"
   },
@@ -13,3 +13,4 @@
     "default_title": "DeepGuard AI"
   }
 }
+

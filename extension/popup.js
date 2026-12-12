@@ -1,4 +1,4 @@
-const API = "http://127.0.0.1:8000/api/predict/";
+﻿const API = "https://deepguard-ai-api-trhz.onrender.com/api/predict/";
 
 const fileInput = document.getElementById("file");
 const preview = document.getElementById("preview");
@@ -90,3 +90,4 @@ button.addEventListener("click", async () => {
 });
 
 initialize();
+
