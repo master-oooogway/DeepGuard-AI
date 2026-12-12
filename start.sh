@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -e
 export DJANGO_SETTINGS_MODULE=config.production
-export OMP_NUM_THREADS=2
-export MKL_NUM_THREADS=2
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMBA_NUM_THREADS=1
 cd backend
 python manage.py migrate --noinput
 python manage.py collectstatic --noinput

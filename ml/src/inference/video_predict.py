@@ -35,7 +35,7 @@ def create_thumbnail(frame):
 
     height, width = frame.shape[:2]
 
-    max_width = 480
+    max_width = 320
 
     if width > max_width:
         scale = max_width / width
@@ -69,8 +69,8 @@ def create_thumbnail(frame):
 
 def predict_video(
     video_path,
-    sample_every=15,
-    max_frames=40,
+    sample_every=30,
+    max_frames=10,
 ):
     model = load_model()
     detector = get_face_detector()
@@ -91,7 +91,7 @@ def predict_video(
     frame_index = 0
 
     try:
-        while len(frame_predictions) < max_frames:
+        while len(frame_predictions) < max_frames and frame_index < 900:
             success, frame = capture.read()
 
             if not success:
@@ -163,7 +163,7 @@ def predict_video(
             tensor = _transform(image)
             tensor = tensor.unsqueeze(0).to(DEVICE)
 
-            with torch.no_grad():
+            with torch.inference_mode():
                 output = model(tensor)
 
                 probabilities = torch.softmax(
@@ -218,7 +218,7 @@ def predict_video(
         frame_predictions,
         key=lambda item: item["fake_probability"],
         reverse=True,
-    )[:5]
+    )[:3]
 
     return {
         "assessment": prediction,
