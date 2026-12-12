@@ -1,3 +1,4 @@
+import Disclaimer from "./Disclaimer";
 import ProbabilityBars from "./ProbabilityBars";
 import ImageExplanation from "./ImageExplanation";
 import VideoAnalysis from "./VideoAnalysis";
@@ -8,17 +9,22 @@ export default function AnalysisResult({
 }) {
   if (!result) return null;
 
-  const isFake = result.assessment === "FAKE";
+  const assessmentClass =
+    result.assessment === "FAKE"
+      ? "fake"
+      : result.assessment === "REAL"
+        ? "real"
+        : "uncertain";
 
   return (
     <section className="result-card">
       <div className="result-header">
         <div>
           <p className="result-label">
-            AI ASSESSMENT
+            EXPERIMENTAL AI ASSESSMENT
           </p>
 
-          <h3 className={isFake ? "fake" : "real"}>
+          <h3 className={assessmentClass}>
             {result.assessment}
           </h3>
         </div>
@@ -28,7 +34,7 @@ export default function AnalysisResult({
             {(result.confidence * 100).toFixed(1)}%
           </strong>
 
-          <span>confidence</span>
+          <span>model score</span>
         </div>
       </div>
 
@@ -66,10 +72,7 @@ export default function AnalysisResult({
         <VideoAnalysis result={result} />
       )}
 
-      <p className="disclaimer">
-        AI assessment only. Results should not be treated as
-        definitive proof of manipulation.
-      </p>
+      <Disclaimer />
     </section>
   );
 }

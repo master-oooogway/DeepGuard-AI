@@ -570,3 +570,40 @@ input {
     height: 190px;
   }
 }
+/* Research prototype assessment */
+
+.uncertain {
+  color: #f5b942;
+}
+
+.research-disclaimer {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #394454;
+  border-radius: 10px;
+  background: #141a23;
+  color: #aab3c0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.research-disclaimer strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #f5b942;
+  font-size: 13px;
+}
+
+.research-disclaimer p {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 600px) {
+  .result-header h3 {
+    font-size: 26px;
+  }
+
+  .confidence strong {
+    font-size: 22px;
+  }
+}
