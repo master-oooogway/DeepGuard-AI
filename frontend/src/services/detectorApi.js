@@ -1,4 +1,4 @@
-import axios from "axios";
+﻿import axios from "axios";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
@@ -11,7 +11,7 @@ async function uploadMedia(file, field, endpoint) {
 
   const response = await axios.post(
     `${API_BASE_URL}/${endpoint}/`,
-    formData
+    formData, { timeout: 180000 }
   );
 
   return response.data;
@@ -34,3 +34,4 @@ export function analyzeMedia(file, mediaType) {
   if (mediaType === "audio") return analyzeAudio(file);
   return analyzeImage(file);
 }
+

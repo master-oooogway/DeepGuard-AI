@@ -1,4 +1,4 @@
-import Disclaimer from "./Disclaimer";
+﻿import Disclaimer from "./Disclaimer";
 import ProbabilityBars from "./ProbabilityBars";
 import ImageExplanation from "./ImageExplanation";
 import VideoAnalysis from "./VideoAnalysis";
@@ -21,7 +21,7 @@ export default function AnalysisResult({
       <div className="result-header">
         <div>
           <p className="result-label">
-            EXPERIMENTAL AI ASSESSMENT
+            AI ASSESSMENT
           </p>
 
           <h3 className={assessmentClass}>
