@@ -22,9 +22,11 @@ function App() {
 
     const isVideo = selectedFile.type.startsWith("video/");
     const isImage = selectedFile.type.startsWith("image/");
+    const isAudio = selectedFile.type.startsWith("audio/") ||
+      /\.(wav|mp3|flac|ogg|m4a|aac)$/i.test(selectedFile.name);
 
-    if (!isImage && !isVideo) {
-      setError("Please select an image or video file.");
+    if (!isImage && !isVideo && !isAudio) {
+      setError("Please select an image, video or audio file.");
       return;
     }
 
@@ -35,7 +37,7 @@ function App() {
     const objectUrl = URL.createObjectURL(selectedFile);
 
     setFile(selectedFile);
-    setMediaType(isVideo ? "video" : "image");
+    setMediaType(isAudio ? "audio" : isVideo ? "video" : "image");
     setPreview(objectUrl);
     setResult(null);
     setError("");

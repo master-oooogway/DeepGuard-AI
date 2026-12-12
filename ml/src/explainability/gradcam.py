@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from ml.src.inference.predict import load_model, _transform, DEVICE
+from ml.src.inference.predict import load_model, _transform, DEVICE, detect_largest_face
 
 
 def generate_gradcam(image_path, target_class=None):
@@ -33,7 +33,11 @@ def generate_gradcam(image_path, target_class=None):
     )
 
     try:
-        image = Image.open(image_path).convert("RGB")
+        with Image.open(image_path) as source:
+            image = detect_largest_face(np.array(source.convert("RGB")))
+
+        if image is None:
+            return {"target_class": None, "heatmap": None}
         original = np.array(image)
 
         tensor = _transform(image)

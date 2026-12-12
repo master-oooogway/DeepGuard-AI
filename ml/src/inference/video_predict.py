@@ -209,8 +209,9 @@ def predict_video(
 
     prediction = (
         "FAKE"
-        if video_probability >= 0.5
-        else "REAL"
+        if video_probability >= 0.65
+        else "REAL" if video_probability <= 0.35
+        else "UNCERTAIN"
     )
 
     suspicious_frames = sorted(

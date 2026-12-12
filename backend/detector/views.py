@@ -175,3 +175,61 @@ def predict_video(request):
     finally:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
+@api_view(["POST"])
+def predict_audio(request):
+    uploaded_file = request.FILES.get("audio")
+
+    if not uploaded_file:
+        return Response(
+            {"error": "No audio uploaded."},
+            status=400
+        )
+
+    extension = os.path.splitext(uploaded_file.name)[1].lower()
+
+    if extension not in {".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac", ".webm"}:
+        return Response(
+            {"error": "Unsupported audio format."},
+            status=400
+        )
+
+    if uploaded_file.size > 20 * 1024 * 1024:
+        return Response(
+            {"error": "Audio exceeds 20 MB limit."},
+            status=400
+        )
+
+    temp_path = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            delete=False,
+            suffix=extension
+        ) as temp_file:
+            temp_path = temp_file.name
+
+            for chunk in uploaded_file.chunks():
+                temp_file.write(chunk)
+
+        from ml.src.inference.audio_predict import predict_audio as infer_audio
+
+        result = infer_audio(temp_path)
+
+        return Response({
+            "success": True,
+            "filename": uploaded_file.name,
+            **result
+        })
+
+    except ValueError as exc:
+        return Response({"error": str(exc)}, status=400)
+
+    except Exception:
+        return Response(
+            {"error": "Unable to analyze audio."},
+            status=500
+        )
+
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)

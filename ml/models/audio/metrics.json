@@ -1,0 +1,136 @@
+{
+  "model": "RandomForest-MFCC",
+  "dataset": "ASVspoof_2021_DF_Balanced_Normalized",
+  "evaluation": "Internal stratified sample split",
+  "features": 128,
+  "failed_samples": 41,
+  "train": {
+    "samples": 391,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": [
+      [
+        210,
+        0
+      ],
+      [
+        0,
+        181
+      ]
+    ],
+    "report": {
+      "REAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 210.0
+      },
+      "FAKE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 181.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 391.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 391.0
+      }
+    }
+  },
+  "validation": {
+    "samples": 84,
+    "accuracy": 0.9880952380952381,
+    "balanced_accuracy": 0.9871794871794872,
+    "macro_f1": 0.988011988011988,
+    "confusion_matrix": [
+      [
+        45,
+        0
+      ],
+      [
+        1,
+        38
+      ]
+    ],
+    "report": {
+      "REAL": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "FAKE": {
+        "precision": 1.0,
+        "recall": 0.9743589743589743,
+        "f1-score": 0.987012987012987,
+        "support": 39.0
+      },
+      "accuracy": 0.9880952380952381,
+      "macro avg": {
+        "precision": 0.9891304347826086,
+        "recall": 0.9871794871794872,
+        "f1-score": 0.988011988011988,
+        "support": 84.0
+      },
+      "weighted avg": {
+        "precision": 0.9883540372670807,
+        "recall": 0.9880952380952381,
+        "f1-score": 0.9880833452262023,
+        "support": 84.0
+      }
+    }
+  },
+  "test": {
+    "samples": 84,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": [
+      [
+        45,
+        0
+      ],
+      [
+        0,
+        39
+      ]
+    ],
+    "report": {
+      "REAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "FAKE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 39.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 84.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 84.0
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@ checkpoints/
 
 # Datasets
 datasets/
-data/
+/data/
 *.zip
 
 # Media
@@ -49,3 +49,15 @@ dist/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Local development artifacts
+/tools/ffmpeg/
+/tools/ffmpeg.zip
+/backend/db.sqlite3
+/image_test.json
+.env
+.env.local
+
+/ml/experiments/
+/backend/media/
+/backend/staticfiles/

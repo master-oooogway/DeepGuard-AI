@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DeepGuard AI</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <span class="tag">AI MEDIA FORENSICS</span>
+  <h1>DeepGuard AI</h1>
+  <p>Experimental deepfake detection</p>
+
+  <img id="preview" hidden>
+
+  <input type="file" id="file" accept="image/*">
+
+  <button id="analyze">Analyze Image</button>
+
+  <div id="result" aria-live="polite">Select an image to begin.</div>
+
+  <small>AI predictions are not definitive proof of manipulation.</small>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

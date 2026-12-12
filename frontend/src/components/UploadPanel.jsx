@@ -29,7 +29,7 @@ export default function UploadPanel({
           <h3>Upload media</h3>
 
           <p>
-            Drag and drop an image or video here,
+            Drag and drop an image, video or audio file here,
             or select a file from your computer.
           </p>
 
@@ -45,7 +45,7 @@ export default function UploadPanel({
                 video/mp4,
                 video/webm,
                 video/quicktime,
-                video/x-msvideo
+                video/x-msvideo, audio/*, .wav, .mp3, .flac, .m4a, .ogg, .aac
               "
               onChange={handleChange}
               hidden
@@ -59,7 +59,13 @@ export default function UploadPanel({
       ) : (
         <>
           <div className="preview-wrapper">
-            {mediaType === "video" ? (
+            {mediaType === "audio" ? (
+              <audio
+                src={preview}
+                controls
+                style={{ width: "100%" }}
+              />
+            ) : mediaType === "video" ? (
               <video
                 src={preview}
                 controls
@@ -85,7 +91,7 @@ export default function UploadPanel({
               {loading
                 ? "Analyzing..."
                 : `Analyze ${
-                    mediaType === "video" ? "Video" : "Image"
+                    mediaType === "audio" ? "Audio" : mediaType === "video" ? "Video" : "Image"
                   }`}
             </button>
 
