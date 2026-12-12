@@ -13,11 +13,22 @@ MODEL_PATH = (
     PROJECT_ROOT
     / "ml"
     / "models"
-    / "v2"
+    / "v3"
     / "deepguard_efficientnet_b0.pth"
 )
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+REAL_THRESHOLD = 0.55
+FAKE_THRESHOLD = 0.90
+
+def classify_score(fake_probability):
+    if fake_probability >= FAKE_THRESHOLD:
+        return "FAKE"
+    if fake_probability <= REAL_THRESHOLD:
+        return "REAL"
+    return "UNCERTAIN"
+
 
 
 # ---------------------------------------------------------
@@ -123,8 +134,7 @@ def detect_largest_face(image):
     x, y, w, h = largest_face
 
     # Same 20% margin used during dataset preprocessing
-    margin_x = int(w * 0.20)
-    margin_y = int(h * 0.20)
+    margin_x = margin_y = int(max(w, h) * 0.20)
 
     x1 = max(0, x - margin_x)
     y1 = max(0, y - margin_y)
@@ -137,7 +147,7 @@ def detect_largest_face(image):
     if face_crop.size == 0:
         return None
 
-    return Image.fromarray(face_crop)
+    return Image.fromarray(cv2.resize(face_crop, (224, 224)))
 
 
 # ---------------------------------------------------------
@@ -163,7 +173,7 @@ def predict_image(image_path):
             "confidence": 0.0,
             "real_probability": 0.0,
             "fake_probability": 0.0,
-            "model": "efficientnet-b0",
+            "model": "efficientnet-b0-v3",
             "device": str(DEVICE),
             "face_detected": False,
             "message": "No detectable face found in the image.",
@@ -197,27 +207,19 @@ def predict_image(image_path):
     # This is temporary until proper calibration is added.
     # -----------------------------------------------------
 
-    if fake_probability >= 0.65:
-        label = "FAKE"
-        confidence = fake_probability
-
-    elif real_probability >= 0.65:
-        label = "REAL"
-        confidence = real_probability
-
-    else:
-        label = "UNCERTAIN"
-        confidence = max(
-            real_probability,
-            fake_probability,
-        )
+    label = classify_score(fake_probability)
+    confidence = (
+        real_probability if label == "REAL"
+        else fake_probability if label == "FAKE"
+        else max(real_probability, fake_probability)
+    )
 
     return {
         "label": label,
         "confidence": confidence,
         "real_probability": real_probability,
         "fake_probability": fake_probability,
-        "model": "efficientnet-b0",
+        "model": "efficientnet-b0-v3",
         "device": str(DEVICE),
         "face_detected": True,
     }

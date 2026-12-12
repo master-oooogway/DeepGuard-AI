@@ -84,3 +84,66 @@ deployment of a multimodal deepfake detection prototype.
 Further model training, dataset expansion, calibration
 and independent benchmarking are necessary before
 reliable real-world forensic application.
+
+## Final Visual Model Selection — V3
+
+Five visual model versions were investigated during development.
+
+| Model | Test Accuracy | Balanced Accuracy | Macro F1 | Real Recall | Fake Recall |
+|---|---:|---:|---:|---:|---:|
+| V2 | 72.08% | 59.51% | 58.88% | 38.54% | 80.47% |
+| V3 | 71.04% | 63.15% | 60.84% | 50.00% | 76.30% |
+| V4 | 26.67% | 54.17% | 25.34% | 100.00% | 8.33% |
+| V5 | 60.63% | 60.16% | 54.43% | 59.38% | 60.94% |
+
+These frame-level results use binary classification before
+the final uncertainty threshold optimization.
+
+### Final Configuration
+
+- Architecture: EfficientNet-B0 V3
+- Training: Balanced sampling and low learning rate fine-tuning
+- Image REAL threshold: Fake score <= 0.55
+- Image FAKE threshold: Fake score >= 0.90
+- Video REAL threshold: Mean fake score <= 0.50
+- Video FAKE threshold: Mean fake score >= 0.75
+- Intermediate scores: UNCERTAIN
+- Video aggregation: Arithmetic mean
+- Explainability: Grad-CAM
+- Audio model: Random Forest with MFCC-based features
+
+### Video Evaluation
+
+40 raw videos were evaluated, including eight genuine videos
+and 32 manipulated videos.
+
+| Metric | Before Video Threshold Optimization | After |
+|---|---:|---:|
+| Correct predictions | 13 | 21 |
+| Incorrect predictions | 9 | 9 |
+| Uncertain predictions | 18 | 10 |
+| Correct prediction rate | 32.50% | 52.50% |
+| Decision coverage | 55.00% | 75.00% |
+| Accuracy among decisive predictions | 59.09% | 70.00% |
+| Genuine recall | 50.00% | 50.00% |
+| Fake recall | 28.13% | 53.13% |
+| Processing errors | 0 | 0 |
+
+### Limitations
+
+- Genuine video false positives increased from one to two
+  after video threshold optimization.
+- Evaluation datasets are small and class-imbalanced.
+- The test split was examined repeatedly during development.
+- Results represent exploratory experimental performance,
+  not an independent final benchmark.
+- Model scores are not calibrated probabilities.
+- V4 exhibited severe generalization problems despite
+  additional genuine training samples.
+- V5 reduced feature-extractor training but did not
+  outperform V3 overall.
+- Additional diverse training data and independent
+  validation are required for real-world reliability.
+- The audio model requires independent speaker-disjoint
+  and source-disjoint evaluation.
+

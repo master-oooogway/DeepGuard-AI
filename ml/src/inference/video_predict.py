@@ -12,6 +12,18 @@ from ml.src.inference.predict import (
 )
 
 
+VIDEO_REAL_THRESHOLD = 0.50
+VIDEO_FAKE_THRESHOLD = 0.75
+
+
+def classify_video_score(score):
+    if score >= VIDEO_FAKE_THRESHOLD:
+        return "FAKE"
+    if score <= VIDEO_REAL_THRESHOLD:
+        return "REAL"
+    return "UNCERTAIN"
+
+
 def get_face_detector():
     cascade = cv2.data.haarcascades + (
         "haarcascade_frontalface_default.xml"
@@ -125,8 +137,7 @@ def predict_video(
                 key=lambda box: box[2] * box[3],
             )
 
-            margin_x = int(w * 0.20)
-            margin_y = int(h * 0.20)
+            margin_x = margin_y = int(max(w, h) * 0.20)
 
             x1 = max(
                 0,
@@ -158,7 +169,7 @@ def predict_video(
                 cv2.COLOR_BGR2RGB,
             )
 
-            image = Image.fromarray(face_rgb)
+            image = Image.fromarray(cv2.resize(face_rgb, (224, 224)))
 
             tensor = _transform(image)
             tensor = tensor.unsqueeze(0).to(DEVICE)
@@ -207,12 +218,7 @@ def predict_video(
         np.mean(probabilities)
     )
 
-    prediction = (
-        "FAKE"
-        if video_probability >= 0.65
-        else "REAL" if video_probability <= 0.35
-        else "UNCERTAIN"
-    )
+    prediction = classify_video_score(video_probability)
 
     suspicious_frames = sorted(
         frame_predictions,

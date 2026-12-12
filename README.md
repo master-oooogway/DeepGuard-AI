@@ -179,3 +179,19 @@ The extension is configured to communicate with the deployed backend.
 DeepGuard AI is an experimental academic research prototype. Its predictions should not be treated as definitive evidence of authenticity or manipulation.
 
 Dataset and trained model redistribution permissions must be verified before unrestricted public distribution.
+
+## Final Visual Model Update
+
+The final experimental visual model is EfficientNet-B0 V3.
+
+The earlier V2 results are retained as historical baseline
+results. V3 uses balanced sampling, separate image and video
+decision thresholds, aligned face preprocessing, and
+Grad-CAM explanations.
+
+The final exploratory video evaluation achieved 21 correct,
+9 incorrect and 10 uncertain assessments across 40 videos.
+
+See [Experimental Results](docs/EXPERIMENTAL_RESULTS.md)
+for model comparisons, methodology and limitations.
+

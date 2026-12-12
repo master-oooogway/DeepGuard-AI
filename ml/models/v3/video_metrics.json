@@ -1,0 +1,322 @@
+[
+  {
+    "video": "033_097",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.5810919880867005,
+    "frames": 10
+  },
+  {
+    "video": "055_147",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.6701108038425445,
+    "frames": 10
+  },
+  {
+    "video": "097_033",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.7203436940908432,
+    "frames": 10
+  },
+  {
+    "video": "147_055",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.997559231519699,
+    "frames": 10
+  },
+  {
+    "video": "252_266",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.9987372279167175,
+    "frames": 10
+  },
+  {
+    "video": "266_252",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.7604876160621643,
+    "frames": 10
+  },
+  {
+    "video": "866_878",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.8822548151016235,
+    "frames": 10
+  },
+  {
+    "video": "878_866",
+    "category": "Deepfakes",
+    "actual": "FAKE",
+    "predicted": "REAL",
+    "fake_score": 0.4285412147641182,
+    "frames": 10
+  },
+  {
+    "video": "033_097",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "REAL",
+    "fake_score": 0.20789883881807328,
+    "frames": 10
+  },
+  {
+    "video": "055_147",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.9672052681446075,
+    "frames": 10
+  },
+  {
+    "video": "097_033",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.9930545926094055,
+    "frames": 10
+  },
+  {
+    "video": "147_055",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.7551452577114105,
+    "frames": 10
+  },
+  {
+    "video": "252_266",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.7606544822454453,
+    "frames": 10
+  },
+  {
+    "video": "266_252",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.9724109470844269,
+    "frames": 10
+  },
+  {
+    "video": "866_878",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.5853446155786515,
+    "frames": 10
+  },
+  {
+    "video": "878_866",
+    "category": "Face2Face",
+    "actual": "FAKE",
+    "predicted": "REAL",
+    "fake_score": 0.1066273445263505,
+    "frames": 10
+  },
+  {
+    "video": "033_097",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.5139135032892227,
+    "frames": 10
+  },
+  {
+    "video": "055_147",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.8380118638277054,
+    "frames": 10
+  },
+  {
+    "video": "097_033",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.8729652404785156,
+    "frames": 10
+  },
+  {
+    "video": "147_055",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.5742252811789512,
+    "frames": 10
+  },
+  {
+    "video": "252_266",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.7884179174900054,
+    "frames": 10
+  },
+  {
+    "video": "266_252",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.9797284245491028,
+    "frames": 10
+  },
+  {
+    "video": "866_878",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "REAL",
+    "fake_score": 0.27381795588880775,
+    "frames": 10
+  },
+  {
+    "video": "878_866",
+    "category": "FaceSwap",
+    "actual": "FAKE",
+    "predicted": "REAL",
+    "fake_score": 0.2674550488591194,
+    "frames": 10
+  },
+  {
+    "video": "033_097",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "REAL",
+    "fake_score": 0.05228402130305767,
+    "frames": 10
+  },
+  {
+    "video": "055_147",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.8457655906677246,
+    "frames": 10
+  },
+  {
+    "video": "097_033",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.9869611501693726,
+    "frames": 10
+  },
+  {
+    "video": "147_055",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.5638057678937912,
+    "frames": 10
+  },
+  {
+    "video": "252_266",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.930036586523056,
+    "frames": 10
+  },
+  {
+    "video": "266_252",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "FAKE",
+    "fake_score": 0.9000611275434494,
+    "frames": 10
+  },
+  {
+    "video": "866_878",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.7366038680076599,
+    "frames": 10
+  },
+  {
+    "video": "878_866",
+    "category": "NeuralTextures",
+    "actual": "FAKE",
+    "predicted": "REAL",
+    "fake_score": 0.15146248340606688,
+    "frames": 10
+  },
+  {
+    "video": "033",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "REAL",
+    "fake_score": 0.026160543435253203,
+    "frames": 10
+  },
+  {
+    "video": "055",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.7403377771377564,
+    "frames": 10
+  },
+  {
+    "video": "097",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "FAKE",
+    "fake_score": 0.977318525314331,
+    "frames": 10
+  },
+  {
+    "video": "147",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "REAL",
+    "fake_score": 0.1187345877289772,
+    "frames": 10
+  },
+  {
+    "video": "252",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "FAKE",
+    "fake_score": 0.7515981823205948,
+    "frames": 10
+  },
+  {
+    "video": "266",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "UNCERTAIN",
+    "fake_score": 0.7187818288803101,
+    "frames": 10
+  },
+  {
+    "video": "866",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "REAL",
+    "fake_score": 0.22926015108823777,
+    "frames": 10
+  },
+  {
+    "video": "878",
+    "category": "original",
+    "actual": "REAL",
+    "predicted": "REAL",
+    "fake_score": 0.025148041499778628,
+    "frames": 10
+  }
+]

@@ -73,7 +73,18 @@ def predict(request):
         result = predict_image(temp_path)
 
         from ml.src.explainability.gradcam import generate_gradcam
-        explanation = generate_gradcam(temp_path)
+        target_class = {
+            "REAL": 0,
+            "FAKE": 1,
+        }.get(result["label"])
+
+        explanation = generate_gradcam(
+            temp_path,
+            target_class=target_class,
+        ) if result.get("face_detected") else {
+            "heatmap": None,
+            "target_class": None,
+        }
 
         return Response({
             "success": True,
@@ -84,6 +95,7 @@ def predict(request):
             "fake_probability": result["fake_probability"],
             "model": result["model"],
             "heatmap": explanation["heatmap"],
+            "heatmap_target_class": explanation["target_class"],
         })
 
     except Exception as exc:
@@ -160,7 +172,7 @@ def predict_video(request):
             "success": True,
             "filename": uploaded_file.name,
             **result,
-            "model": "efficientnet-b0",
+            "model": "efficientnet-b0-v3",
         })
 
     except Exception as exc:
